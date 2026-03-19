@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DC143C">
+    <title>Dashboard - Smart Women Safety</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Floating SOS Button (Always accessible) -->
+        <button id="floatingSosBtn" class="floating-sos-btn" title="Quick SOS">🚨</button>
+
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <div class="navbar-logo">
+                    <img src="/nirbhaya-shield.svg" alt="Nirbhaya Shield">
+                </div>
+                <h1>Nirbhaya Shield</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="/dashboard" class="nav-link active">Dashboard</a>
+                <a href="/contacts" class="nav-link">Contacts</a>
+                <a href="/settings" class="nav-link">Settings</a>
+                <a href="/history" class="nav-link">History</a>
+                <button id="logoutBtn" class="nav-link logout">Logout</button>
+            </div>
+        </nav>
+
+        <main class="dashboard-content">
+            <!-- Status Card -->
+            <section class="card status-card">
+                <div class="status-header">
+                    <h2>System Status</h2>
+                    <div id="statusBadge" class="status-badge listening">
+                        <span class="dot"></span> Listening
+                    </div>
+                </div>
+                <div class="status-details">
+                    <p><strong>AI Voice Detection:</strong> <span id="voiceDetectionStatus" class="badge-on">ON</span></p>
+                    <p><strong>Silent Mode:</strong> <span id="silentModeStatus" class="badge-on">ENABLED</span></p>
+                    <p><strong>Location Sharing:</strong> <span id="locationStatus" class="badge-off">OFF</span></p>
+                </div>
+            </section>
+
+            <!-- Emergency Alert Banner -->
+            <section id="emergencyBanner" class="emergency-banner" style="display:none;">
+                <div class="banner-content">
+                    <h3>🚨 SOS ACTIVATED</h3>
+                    <p>Emergency alerts sent in parallel to police, ambulance, and trusted contacts</p>
+                </div>
+            </section>
+
+            <!-- Alert Flow Visualization -->
+            <section class="card flow-card">
+                <h2>Emergency Alert Flow</h2>
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <div class="flow-icon">🎤</div>
+                        <p>Voice Detection</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="flow-icon active">🚨</div>
+                        <p>SOS Trigger</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="flow-icon">📢</div>
+                        <p>Parallel Alerts</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Real-time Status Cards -->
+            <section class="card alerts-card">
+                <h2>Alert Channels</h2>
+                <div class="alert-status">
+                    <div class="status-item">
+                        <div class="item-icon">🚔</div>
+                        <div class="item-content">
+                            <p class="item-title">Police (112)</p>
+                            <p id="policeStatus" class="item-status">Inactive</p>
+                        </div>
+                    </div>
+
+                    <div class="status-item">
+                        <div class="item-icon">🚑</div>
+                        <div class="item-content">
+                            <p class="item-title">Ambulance / EMS</p>
+                            <p id="ambulanceStatus" class="item-status">Inactive</p>
+                        </div>
+                    </div>
+
+                    <div class="status-item">
+                        <div class="item-icon">📱</div>
+                        <div class="item-content">
+                            <p class="item-title">Trusted Contacts</p>
+                            <p id="contactsStatus" class="item-status">Inactive</p>
+                        </div>
+                    </div>
+
+                    <div class="status-item">
+                        <div class="item-icon">💬</div>
+                        <div class="item-content">
+                            <p class="item-title">WhatsApp / SMS</p>
+                            <p id="whatsappStatus" class="item-status">Ready</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Voice Detection Status -->
+            <section class="card voice-card">
+                <h2>Voice Detection</h2>
+                <div class="voice-indicator">
+                    <div class="wave-container">
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                    </div>
+                    <p id="listeningText">System listening for distress sounds...</p>
+                </div>
+                <button id="toggleVoiceBtn" class="btn-secondary">Pause Detection</button>
+            </section>
+
+            <!-- Emergency SOS Button -->
+            <section class="card emergency-card">
+                <div class="emergency-instruction">
+                    <p>Tap to manually trigger SOS in emergency</p>
+                </div>
+                <button id="sosBtn" class="sos-button">
+                    <span>SOS</span>
+                </button>
+                <p class="sos-info">One-tap emergency override • Alerts police, ambulance & contacts</p>
+            </section>
+
+            <!-- Countdown Timer (hidden until triggered) -->
+            <div id="countdownContainer" class="countdown-container" style="display:none;">
+                <div class="countdown-box">
+                    <p>Response Time</p>
+                    <div id="countdownTimer" class="countdown-timer">60</div>
+                    <p>seconds</p>
+                </div>
+            </div>
+
+            <!-- SOS Activated Modal -->
+            <div id="sosModal" class="modal" style="display:none;">
+                <div class="modal-content sos-modal">
+                    <div class="modal-header alert-red">
+                        <h2>🚨 SOS ACTIVATED</h2>
+                    </div>
+                    <div class="modal-body">
+                        <p><strong>Emergency alerts sent in parallel</strong></p>
+                        <div class="alert-items">
+                            <div class="alert-item sent">
+                                <span class="checkmark">✓</span>
+                                <p>Police (112) - Alert Sent</p>
+                            </div>
+                            <div class="alert-item sent">
+                                <span class="checkmark">✓</span>
+                                <p>Ambulance - Alert Sent</p>
+                            </div>
+                            <div class="alert-item sent">
+                                <span class="checkmark">✓</span>
+                                <p>Trusted Contacts - SMS & WhatsApp Sent</p>
+                            </div>
+                        </div>
+                        <div id="locationPreview" class="location-preview">
+                            <p><strong>📍 Location:</strong> <span id="locationText">Fetching...</span></p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="cancelSosBtn" class="btn-secondary">Cancel SOS (Enter PIN)</button>
+                        <button id="callPoliceBtn" class="btn-primary">Call Police Directly</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cancel SOS PIN Modal -->
+            <div id="pinModal" class="modal" style="display:none;">
+                <div class="modal-content pin-modal">
+                    <div class="modal-header">
+                        <h2>Verify Emergency PIN</h2>
+                    </div>
+                    <div class="modal-body">
+                        <p>Enter your 4-digit emergency PIN to cancel SOS</p>
+                        <div class="pin-input-group">
+                            <input type="password" id="pinInput" class="pin-input" maxlength="4" placeholder="••••">
+                        </div>
+                        <div id="pinError" class="error-msg"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="closePinModal" class="btn-secondary">Close</button>
+                        <button id="submitPinBtn" class="btn-primary">Verify & Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Voice Assistant Widget -->
+            <div id="aiAssistantWidget" class="ai-assistant-widget">
+                <div class="ai-header">
+                    <h3>💬 Nirbhaya AI Assistant</h3>
+                    <button class="ai-close-btn" onclick="document.getElementById('aiAssistantWidget').style.display='none'; document.querySelector('.ai-minimize-btn').classList.add('hidden');">✕</button>
+                </div>
+                <div id="ai-chat-box"></div>
+                <div id="ai-transcript"></div>
+                <div class="ai-controls">
+                    <button id="ai-mic-btn" title="Click to start voice input">🎤 Speak</button>
+                    <input type="text" id="ai-text-input" placeholder="Type your message..." />
+                    <button id="ai-send-btn" title="Send message">Send</button>
+                </div>
+            </div>
+
+            <!-- AI Assistant Minimize Button -->
+            <button class="ai-minimize-btn" id="aiMinimizeBtn" title="Open AI Assistant" onclick="document.getElementById('aiAssistantWidget').style.display='flex'; this.classList.remove('hidden');">💬</button>
+        </main>
+    </div>
+
+            <!-- Nirbhaya AI Chat Interface -->
+            <section class="card chat-section">
+                <div class="chat-header">
+                    <h3>💬 Chat with Nirbhaya AI</h3>
+                    <div class="chat-controls">
+                        <button id="clearChatBtn" class="btn-small" title="Clear chat">🗑️</button>
+                        <label class="toggle-label">
+                            <input type="checkbox" id="autoSpeakToggle" checked>
+                            <span>Auto Speak</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Chat Messages Area -->
+                <div id="chatMessages" class="chat-messages">
+                    <!-- Messages will be added here -->
+                </div>
+
+                <!-- Chat Suggestions -->
+                <div id="chatSuggestions" class="chat-suggestions">
+                    <!-- Suggestions will be loaded here -->
+                </div>
+
+                <!-- Chat Input Area -->
+                <div class="chat-input-area">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="chatInput" 
+                            class="chat-input" 
+                            placeholder="Type your message or ask Nirbhaya AI..."
+                            autocomplete="off"
+                        >
+                        <button id="sendChatBtn" class="btn-chat-send" title="Send message">📤</button>
+                        <button id="voiceChatBtn" class="btn-chat-voice" title="Speak to AI">🎤</button>
+                    </div>
+                    <small class="chat-helper-text">Press Enter to send or click the send button. Click the microphone to speak.</small>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/meyda@5.4.0/dist/web/meyda.min.js"></script>
+    <script src="/js/voice-detection.js"></script>
+    <script src="/js/ai-assistant.js"></script>
+    <script src="/js/chat.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

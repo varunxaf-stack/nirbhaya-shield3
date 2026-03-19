@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Women Safety — SOS</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="dark">
+  <main class="container">
+    <header>
+      <h1>AI Women Safety</h1>
+      <p class="subtitle">Real-time distress detection · One-tap SOS</p>
+    </header>
+
+    <section class="card status-card">
+      <div class="status-row">
+        <div id="statusIndicator" class="status listening">Listening</div>
+        <div id="confidence" class="confidence">Confidence: —</div>
+      </div>
+      <div class="controls">
+        <button id="startBtn" class="btn">Start Listening</button>
+        <button id="stopBtn" class="btn ghost">Stop</button>
+      </div>
+    </section>
+
+    <section class="card sos-card">
+      <button id="sosBtn" class="sos-btn">SOS</button>
+      <div class="sos-small">Tap once to trigger emergency override</div>
+    </section>
+
+    <section class="card logs-card">
+      <h3>Activity Log</h3>
+      <ul id="log"></ul>
+    </section>
+
+    <section class="card prefs">
+      <h3>Preferences</h3>
+      <label>Trusted contact (sample):
+        <input id="contactInput" placeholder="+911234567890" />
+      </label>
+      <label>Confidence threshold (0-1):
+        <input id="thresholdInput" type="number" min="0" max="1" step="0.1" value="0.6" />
+      </label>
+      <label>Languages:
+        <select id="langSelect">
+          <option value="en-IN">English (India)</option>
+          <option value="hi-IN">Hindi</option>
+        </select>
+      </label>
+    </section>
+
+    <footer>
+      <small>Demo: This app simulates alerts and shows local detection flows. For production, integrate real SMS/Email providers and an on-device ML model.</small>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/meyda@5.4.0/dist/web/meyda.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.9.0/dist/tf.min.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>

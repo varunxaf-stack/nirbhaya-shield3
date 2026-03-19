@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DC143C">
+    <title>Settings - Smart Women Safety</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Floating SOS Button (Always accessible) -->
+        <button id="floatingSosBtn" class="floating-sos-btn" title="Quick SOS" onclick="window.sosQuick()">🚨</button>
+
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <div class="navbar-logo">
+                    <img src="/nirbhaya-shield.svg" alt="Nirbhaya Shield">
+                </div>
+                <h1>Nirbhaya Shield</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/contacts" class="nav-link">Contacts</a>
+                <a href="/settings" class="nav-link active">Settings</a>
+                <a href="/history" class="nav-link">History</a>
+                <button id="logoutBtn" class="nav-link logout">Logout</button>
+            </div>
+        </nav>
+
+        <main class="dashboard-content">
+            <!-- Voice Detection Settings -->
+            <section class="card settings-card">
+                <h2>🎤 Voice Detection Settings</h2>
+                
+                <div class="setting-item">
+                    <label for="voiceSensitivity">Voice Sensitivity</label>
+                    <input type="range" id="voiceSensitivity" min="0.3" max="0.9" step="0.1" value="0.6">
+                    <p class="setting-hint">Lower = more sensitive, Higher = less false alarms</p>
+                </div>
+
+                <div class="setting-item">
+                    <label for="triggerDuration">Trigger Duration (seconds)</label>
+                    <input type="number" id="triggerDuration" min="5" max="30" value="10">
+                    <p class="setting-hint">How long distress sound must be detected before triggering SOS</p>
+                </div>
+
+                <div class="setting-item">
+                    <label for="falseAlarmProtection">False Alarm Protection</label>
+                    <label class="switch">
+                        <input type="checkbox" id="falseAlarmProtection" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <p class="setting-hint">Reduces accidental SOS triggers</p>
+                </div>
+
+                <div class="setting-item">
+                    <label for="enableAutoCall">Auto-Call Emergency Contacts</label>
+                    <label class="switch">
+                        <input type="checkbox" id="enableAutoCall" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <p class="setting-hint">Automatically calls trusted contacts if no response in 30 seconds</p>
+                </div>
+            </section>
+
+            <!-- Emergency PIN -->
+            <section class="card settings-card">
+                <h2>🔐 Emergency PIN</h2>
+                <p class="setting-hint">Set a 4-digit PIN to cancel SOS alert</p>
+                
+                <div class="setting-item">
+                    <label for="emergencyPin">Enter 4-Digit PIN</label>
+                    <input type="password" id="emergencyPin" maxlength="4" placeholder="••••">
+                    <p class="setting-hint">Used to cancel SOS only - keep it safe</p>
+                </div>
+
+                <button id="setPinBtn" class="btn-primary">Set PIN</button>
+            </section>
+
+            <!-- Alert Message Preview -->
+            <section class="card settings-card">
+                <h2>📲 Alert Message Preview</h2>
+                
+                <div class="message-preview">
+                    <h4>SMS Alert:</h4>
+                    <div class="preview-box">
+                        <p>⚠️ EMERGENCY ALERT ⚠️<br/>
+                        Possible danger detected by AI voice detection.<br/>
+                        Location: https://maps.google.com/?q=28.6139,77.2090<br/>
+                        Time: 14:32<br/>
+                        Please act immediately or call 112.</p>
+                    </div>
+                </div>
+
+                <div class="message-preview">
+                    <h4>WhatsApp Alert:</h4>
+                    <div class="preview-box">
+                        <p>🚨 EMERGENCY 🚨<br/>
+                        AI detected distress voice.<br/>
+                        Live location shared below.<br/>
+                        https://maps.google.com/?q=28.6139,77.2090<br/>
+                        Track victim & help immediately!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Privacy -->
+            <section class="card settings-card">
+                <h2>🔒 Data Privacy & Safety</h2>
+                <div class="privacy-info">
+                    <p><strong>Your data is encrypted and stored securely.</strong></p>
+                    <ul>
+                        <li>✓ Audio recording only when SOS is triggered</li>
+                        <li>✓ GPS location shared only with emergency services & trusted contacts</li>
+                        <li>✓ No personal data shared with third parties</li>
+                        <li>✓ All communications encrypted</li>
+                        <li>✓ You can delete all data anytime</li>
+                    </ul>
+                </div>
+
+                <button id="deleteAccountBtn" class="btn-danger">Delete Account & All Data</button>
+            </section>
+
+            <!-- Save Settings -->
+            <div class="settings-footer">
+                <button id="saveSettingsBtn" class="btn-primary">Save All Settings</button>
+                <div id="successMsg" class="success-msg" style="display:none;">✓ Settings saved successfully</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/settings.js"></script>
+</body>
+</html>

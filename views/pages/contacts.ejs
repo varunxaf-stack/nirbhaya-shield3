@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DC143C">
+    <title>Trusted Contacts - Smart Women Safety</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Floating SOS Button (Always accessible) -->
+        <button id="floatingSosBtn" class="floating-sos-btn" title="Quick SOS" onclick="window.sosQuick()">🚨</button>
+
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <div class="navbar-logo">
+                    <img src="/nirbhaya-shield.svg" alt="Nirbhaya Shield">
+                </div>
+                <h1>Nirbhaya Shield</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/contacts" class="nav-link active">Contacts</a>
+                <a href="/settings" class="nav-link">Settings</a>
+                <a href="/history" class="nav-link">History</a>
+                <button id="logoutBtn" class="nav-link logout">Logout</button>
+            </div>
+        </nav>
+
+        <main class="dashboard-content">
+            <section class="card contacts-card">
+                <div class="card-header">
+                    <h2>Trusted Contacts</h2>
+                    <button id="addContactBtn" class="btn-primary">+ Add Contact</button>
+                </div>
+                <p class="subtitle">These contacts will receive SMS & WhatsApp alerts in case of emergency</p>
+                
+                <div id="contactsList" class="contacts-list">
+                    <p class="empty-state">No contacts added yet. Add your trusted contacts to ensure quick response during emergencies.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Contact Modal -->
+    <div id="contactModal" class="modal" style="display:none;">
+        <div class="modal-content contact-modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Contact</h2>
+                <button class="close-btn" onclick="closeContactModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName">Name</label>
+                        <input type="text" id="contactName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactPhone">Phone Number</label>
+                        <input type="tel" id="contactPhone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactEmail">Email (Optional)</label>
+                        <input type="email" id="contactEmail">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactRelationship">Relationship</label>
+                        <select id="contactRelationship">
+                            <option value="Mother">Mother</option>
+                            <option value="Father">Father</option>
+                            <option value="Friend">Friend</option>
+                            <option value="Hostel">Hostel</option>
+                            <option value="Guardian">Guardian</option>
+                            <option value="Colleague">Colleague</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactMethod">Alert Method</label>
+                        <select id="contactMethod">
+                            <option value="SMS">SMS</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Call">Call</option>
+                            <option value="All">All Methods</option>
+                        </select>
+                    </div>
+
+                    <div id="contactError" class="error-msg"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeContactModal()">Cancel</button>
+                <button id="saveContactBtn" class="btn-primary">Save Contact</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/contacts.js"></script>
+</body>
+</html>

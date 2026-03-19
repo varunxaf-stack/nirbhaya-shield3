@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { authMiddleware } = require('../middleware/auth');
+const settingsController = require('../controllers/settingsController');
+
+router.get('/', authMiddleware, settingsController.getSettings);
+router.put('/', authMiddleware, settingsController.updateSettings);
+router.post('/emergency-pin', authMiddleware, settingsController.setEmergencyPin);
+
+module.exports = router;
